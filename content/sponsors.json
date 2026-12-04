@@ -82,7 +82,8 @@
  },
  {
   "name": "AutoGPT",
-  "url": "https://agpt.co",
+  "url": "https://agpt.co/?utm_source=lefttosolve&utm_medium=sponsorship",
+  "referrer": true,
   "logo": "/sponsor-logos/autogpt-v2.svg",
   "tier": "supporter",
   "since": "2026-11-28",

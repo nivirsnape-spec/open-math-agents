@@ -2,7 +2,9 @@ import sponsorsRaw from "@/content/sponsors.json";
 import tiersRaw from "@/content/sponsor_tiers.json";
 import SponsorBand from "@/components/SponsorBand";
 
-export type Sponsor = { name: string; url?: string; logo?: string; tier: "backer" | "supporter" | "sponsor" | "lead"; since?: string; message?: string; showName?: boolean; last?: boolean; small?: boolean };
+export type Sponsor = { name: string; url?: string; logo?: string; tier: "backer" | "supporter" | "sponsor" | "lead"; since?: string; message?: string; showName?: boolean; last?: boolean; small?: boolean;
+  /** the sponsor asked to see where its visitors come from: rel="sponsored" without noreferrer */
+  referrer?: boolean };
 export type Tier = { id: string; name: string; price: number; period: string; perks: string[] };
 
 const TIER_ORDER = { lead: 0, sponsor: 1, supporter: 2, backer: 3 } as const;
@@ -28,7 +30,7 @@ export default function SponsorStrip({ minTier }: { minTier?: Sponsor["tier"] } 
   const logoTier = tiers.filter((t) => t.perks.some((x) => /logo/i.test(x))).sort((a, b) => a.price - b.price)[0];
   return (
     <SponsorBand
-      sponsors={sponsors.map((s) => ({ name: s.name, url: s.url, logo: s.logo!, tier: s.tier, showName: s.showName, small: s.small }))}
+      sponsors={sponsors.map((s) => ({ name: s.name, url: s.url, logo: s.logo!, tier: s.tier, showName: s.showName, small: s.small, referrer: s.referrer }))}
       slot={`+ Your logo${logoTier ? ` · from ${fmt(logoTier.price, currency)}` : ""} →`}
     />
   );
